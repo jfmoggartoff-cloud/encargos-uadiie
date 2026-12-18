@@ -546,3 +546,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .fld .resp-ed select{width:100%;padding:5px 6px;font-size:12.5px}
 .fld .resp-ed label{font-weight:400;color:var(--ink)}
 .rec input[type=checkbox]{width:18px!important;height:18px;padding:0!important}
+.acc-tg{display:inline-flex;align-items:center;gap:8px}
+.acc-tg .chev{width:8px;height:8px}
+.acc-tg[aria-expanded="true"] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.acc-tg:not([aria-expanded="true"]) .chev{transform:rotate(45deg) translate(-2px,-2px)}

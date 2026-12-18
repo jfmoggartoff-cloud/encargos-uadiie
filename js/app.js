@@ -302,7 +302,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(deferRender&&!editin
 function render(){
   if(dragging){deferRender=true;return;}
   if(editingInView()&&VIEW!=='cargar'){deferRender=true;return;}
-  fillFilters();fillDatalists();
+  fillFilters();fillDatalists();syncAccToggle();
   if(VIEW==='backlog'||VIEW==='pipeline')renderBacklog();
   else if(VIEW==='gantt')renderGantt();
   else if(VIEW==='equipo')renderEquipo();
@@ -381,8 +381,10 @@ function grpHead(a,ts,open){
 </button>`;
 }
 $('#bl-list').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(b)toggleAct(b.dataset.acc);});
-$('#acc-all').addEventListener('click',()=>{UI.abiertas=actList();saveUI();render();});
-$('#acc-none').addEventListener('click',()=>{UI.abiertas=[];saveUI();render();});
+/* Un solo botón: despliega todas las actividades o, si ya están abiertas, las contrae. */
+const allOpen=()=>{const a=actList();return a.length>0&&a.every(x=>UI.abiertas.includes(x));};
+function syncAccToggle(){const open=allOpen();$$('[data-acc-toggle]').forEach(b=>{b.setAttribute('aria-expanded',open);b.lastElementChild.textContent=open?'Contraer todas':'Desplegar todas';b.hidden=UI.grupo!=='actividad'||(VIEW==='gantt'&&UI.agrupar!=='tarea');});}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-acc-toggle]'))return;UI.abiertas=allOpen()?[]:actList();saveUI();render();});
 
 /* ---------- para hoy: continuas (cada día) y mensuales (cada mes) ---------- */
 function renderHoy(){

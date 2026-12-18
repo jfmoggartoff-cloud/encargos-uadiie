@@ -77,7 +77,7 @@
     <div id="bl-listwrap" hidden>
     <div class="bl-bar">
       <div class="seg" role="group" aria-label="Agrupar" id="bl-grupo"><button type="button" data-gr="actividad">Por actividad</button><button type="button" data-gr="no">Sin agrupar</button></div>
-      <button type="button" class="btn ghost sm" id="acc-all">Abrir todas</button><button type="button" class="btn ghost sm" id="acc-none">Cerrar todas</button>
+      <button type="button" class="btn ghost acc-tg" data-acc-toggle><span class="chev" aria-hidden="true"></span><span>Desplegar todas</span></button>
     </div>
     <form class="quick" id="quick" autocomplete="off">
       <input id="q-new" placeholder="Agregar una tarea rápida y pulsar Enter" aria-label="Nueva tarea">
@@ -98,6 +98,7 @@
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Escala" id="g-zoom"><button data-z="semana">Días</button><button data-z="mes">Semanas</button><button data-z="trimestre">Meses</button></div>
       <div class="seg" role="group" aria-label="Agrupar" id="g-group"><button data-g="tarea">Por tarea</button><button data-g="persona">Por responsable</button></div>
+      <button type="button" class="btn ghost acc-tg" data-acc-toggle><span class="chev" aria-hidden="true"></span><span>Desplegar todas</span></button>
       <button class="btn ghost" id="g-today" type="button">Ir a hoy</button>
     </div>
     <div class="g-wrap"><div class="g-scroll" id="g-scroll"></div></div>
